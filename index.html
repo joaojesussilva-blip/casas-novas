@@ -1,1 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lar Ideal | Loja de Casas</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Arial,sans-serif;color:#222;background:#faf8f5}
+  a{text-decoration:none;color:inherit}
 
+  /* MENU */
+  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:rgba(20,20,20,.55);backdrop-filter:blur(8px);color:#fff}
+  .logo{font-size:1.5rem;font-weight:700}
+  .logo span{color:#f4b860}
+  nav a{margin-left:26px;font-size:.95rem;opacity:.9}
+  nav a:hover{color:#f4b860}
+
+  /* HERO COM IMAGEM DE FUNDO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:120px 6% 60px;
+    background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat,
+    linear-gradient(135deg,#2c3e50,#4ca1af)}
+  .hero h1{font-size:clamp(2.2rem,5vw,4rem);max-width:800px;line-height:1.15}
+  .hero p{margin:18px 0 32px;font-size:1.15rem;max-width:600px;opacity:.95}
+  .busca{display:flex;flex-wrap:wrap;gap:10px;background:#fff;padding:14px;border-radius:14px;max-width:760px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+  .busca select,.busca input{flex:1;min-width:140px;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:1rem}
+  .btn{background:#e07a2f;color:#fff;border:none;padding:13px 28px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:.2s}
+  .btn:hover{background:#c4651f;transform:translateY(-2px)}
+
+  /* SEÇÕES */
+  section{padding:80px 6%}
+  .titulo{text-align:center;margin-bottom:46px}
+  .titulo h2{font-size:2.1rem;margin-bottom:8px}
+  .titulo p{color:#777}
+
+  /* CARDS DE CASAS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.08);transition:.3s}
+  .card:hover{transform:translateY(-8px);box-shadow:0 14px 34px rgba(0,0,0,.15)}
+  .card .foto{height:220px;background:#ccc center/cover no-repeat;position:relative}
+  .tag{position:absolute;top:14px;left:14px;background:#e07a2f;color:#fff;padding:5px 12px;border-radius:20px;font-size:.8rem;font-weight:600}
+  .card .info{padding:20px}
+  .card h3{margin-bottom:6px}
+  .local{color:#888;font-size:.9rem;margin-bottom:12px}
+  .detalhes{display:flex;gap:16px;font-size:.9rem;color:#555;margin-bottom:16px}
+  .preco{display:flex;justify-content:space-between;align-items:center}
+  .preco strong{font-size:1.35rem;color:#2c7a4b}
+  .preco a{font-size:.9rem;color:#e07a2f;font-weight:600}
+
+  /* DIFERENCIAIS COM FUNDO */
+  .diferenciais{color:#fff;text-align:center;
+    background:linear-gradient(rgba(20,30,40,.8),rgba(20,30,40,.85)),
+    url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80') center/cover fixed,#233}
+  .diferenciais .grid{margin-top:20px}
+  .item .icone{font-size:2.6rem;margin-bottom:10px}
+  .item p{opacity:.85;font-size:.95rem}
+
+  /* CONTATO */
+  .contato{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;max-width:1000px;margin:auto}
+  form{display:flex;flex-direction:column;gap:14px}
+  form input,form textarea{padding:14px;border:1px solid #ddd;border-radius:8px;font-size:1rem;font-family:inherit}
+  .dados p{margin-bottom:14px;font-size:1.05rem}
+
+  footer{background:#1b1b1b;color:#aaa;text-align:center;padding:26px}
+
+  @media(max-width:700px){nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Lar<span>Ideal</span></div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#casas">Casas</a>
+    <a href="#sobre">Diferenciais</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <h1>Encontre a casa dos seus sonhos</h1>
+  <p>As melhores casas à venda, com financiamento facilitado e atendimento de verdade.</p>
+  <div class="busca">
+    <select><option>Tipo de imóvel</option><option>Casa térrea</option><option>Sobrado</option><option>Casa de condomínio</option></select>
+    <select><option>Quartos</option><option>2+</option><option>3+</option><option>4+</option></select>
+    <input type="text" placeholder="Cidade ou bairro">
+    <button class="btn" onclick="document.getElementById('casas').scrollIntoView()">Buscar</button>
+  </div>
+</section>
+
+<section id="casas">
+  <div class="titulo">
+    <h2>Casas em destaque</h2>
+    <p>Selecionamos as melhores oportunidades para você</p>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="foto" style="background-image:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80')"><span class="tag">À venda</span></div>
+      <div class="info">
+        <h3>Casa Clássica com Jardim</h3>
+        <p class="local">📍 Jardim das Flores</p>
+        <div class="detalhes"><span>🛏 3 quartos</span><span>🚿 2 banh.</span><span>📐 180 m²</span></div>
+        <div class="preco"><strong>R$ 650.000</strong><a href="#contato">Ver mais →</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foto" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80')"><span class="tag">Lançamento</span></div>
+      <div class="info">
+        <h3>Casa Moderna com Piscina</h3>
+        <p class="local">📍 Condomínio Vista Verde</p>
+        <div class="detalhes"><span>🛏 4 quartos</span><span>🚿 4 banh.</span><span>📐 320 m²</span></div>
+        <div class="preco"><strong>R$ 1.480.000</strong><a href="#contato">Ver mais →</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foto" style="background-image:url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80')"><span class="tag">Alto padrão</span></div>
+      <div class="info">
+        <h3>Mansão Contemporânea</h3>
+        <p class="local">📍 Alphaville</p>
+        <div class="detalhes"><span>🛏 5 quartos</span><span>🚿 6 banh.</span><span>📐 540 m²</span></div>
+        <div class="preco"><strong>R$ 3.200.000</strong><a href="#contato">Ver mais →</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foto" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80')"><span class="tag">Oportunidade</span></div>
+      <div class="info">
+        <h3>Sobrado Moderno</h3>
+        <p class="local">📍 Vila Nova</p>
+        <div class="detalhes"><span>🛏 3 quartos</span><span>🚿 3 banh.</span><span>📐 210 m²</span></div>
+        <div class="preco"><strong>R$ 820.000</strong><a href="#contato">Ver mais →</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foto" style="background-image:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80')"><span class="tag">À venda</span></div>
+      <div class="info">
+        <h3>Casa com Vista Panorâmica</h3>
+        <p class="local">📍 Morada do Sol</p>
+        <div class="detalhes"><span>🛏 4 quartos</span><span>🚿 3 banh.</span><span>📐 290 m²</span></div>
+        <div class="preco"><strong>R$ 1.150.000</strong><a href="#contato">Ver mais →</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foto" style="background-image:url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80')"><span class="tag">Família</span></div>
+      <div class="info">
+        <h3>Casa Aconchegante</h3>
+        <p class="local">📍 Parque das Árvores</p>
+        <div class="detalhes"><span>🛏 3 quartos</span><span>🚿 2 banh.</span><span>📐 160 m²</span></div>
+        <div class="preco"><strong>R$ 540.000</strong><a href="#contato">Ver mais →</a></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="diferenciais" id="sobre">
+  <div class="titulo">
+    <h2>Por que escolher a LarIdeal?</h2>
+    <p style="color:#ccc">Mais de 15 anos realizando sonhos</p>
+  </div>
+  <div class="grid">
+    <div class="item"><div class="icone">🏡</div><h3>+500 casas vendidas</h3><p>Famílias felizes em todo o país.</p></div>
+    <div class="item"><div class="icone">💳</div><h3>Financiamento facilitado</h3><p>Parceria com os principais bancos.</p></div>
+    <div class="item"><div class="icone">📑</div><h3>Documentação segura</h3><p>Assessoria jurídica completa.</p></div>
+    <div class="item"><div class="icone">🤝</div><h3>Atendimento humano</h3><p>Do primeiro contato até as chaves.</p></div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="titulo">
+    <h2>Fale com a gente</h2>
+    <p>Agende uma visita ou tire suas dúvidas</p>
+  </div>
+  <div class="contato">
+    <form onsubmit="event.preventDefault();alert('Mensagem enviada! Entraremos em contato em breve.');this.reset()">
+      <input type="text" placeholder="Seu nome" required>
+      <input type="email" placeholder="Seu e-mail" required>
+      <input type="tel" placeholder="Telefone / WhatsApp">
+      <textarea rows="4" placeholder="Qual casa te interessou?"></textarea>
+      <button class="btn" type="submit">Enviar mensagem</button>
+    </form>
+    <div class="dados">
+      <p>📞[44]988469316</p>
+      <p>✉️ contato@joaopedrodejesus885</p>
+      <p>📍 Av. das Palmeiras, 1000 – Centro</p>
+      <p>🕒 Seg a Sáb, das 9h às 18h</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 LarIdeal – Loja de Casas. Todos os direitos reservados.</footer>
+
+</body>
+</html>
